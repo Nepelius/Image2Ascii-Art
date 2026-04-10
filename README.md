@@ -1,6 +1,8 @@
 # Image2Ascii-Art
 A small program that converts an input image into ASCII art.
 
+It also supports GIF and video input by converting sampled frames into ASCII art.
+
 Install locally with pip:
 
 ```bash
@@ -88,8 +90,30 @@ image2ascii images/snow-leopard-cub.png --invert
 
 The `--chars` value is read from darkest to lightest. The output file path can include both a directory and file name, and missing directories are created automatically.
 
+GIF and video examples:
+
+```bash
+# Convert every frame from a GIF into one ASCII text output (with frame separators)
+image2ascii input/animation.gif --out_path output/animation_ascii.txt
+
+# Sample every 3rd frame and stop after 120 sampled frames
+image2ascii input/clip.mp4 --frame-step 3 --max-frames 120 --out_path output/clip_ascii.txt
+
+# Play ASCII animation directly in the terminal
+image2ascii input/clip.mp4 --frame-step 2 --max-frames 200 --animate --fps 15
+```
+
+Frame-related options:
+
+- `--max-frames`: Maximum number of sampled frames to convert for GIF/video input.
+- `--frame-step`: Convert every N-th frame.
+- `--animate`: Play the converted ASCII frames in the terminal.
+- `--fps`: Playback frame rate used with `--animate`.
+
 If `uv` is not installed yet, install it first:
 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
+
+TODO: Always animate or show the ascii art in the console as default. If the user is happy with the result, --export can be used to save the result as png, gif or text. Add color.
