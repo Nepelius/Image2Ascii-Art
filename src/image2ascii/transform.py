@@ -7,7 +7,7 @@ def resize(image, factor=0.5, max_width=None):
     old_w, old_h = image.size
 
     # stretch the image a bit to keep aspect ratio
-    old_w += old_w * 2
+    #old_w += old_w * 2
 
     if max_width:
         new_w = min(old_w, max_width)
